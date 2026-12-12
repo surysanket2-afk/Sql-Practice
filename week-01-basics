@@ -1,0 +1,194 @@
+-- 1. Create and select a clean practice database
+CREATE DATABASE IF NOT EXISTS week1_practice;
+USE week1_practice;
+
+-- 2. Remove old table if re-running from scratch
+DROP TABLE IF EXISTS riders;
+
+-- 3. Create the riders table with all columns used in Days 1–6
+CREATE TABLE riders (
+    rider_id INT PRIMARY KEY,
+    rider_name VARCHAR(50),
+    zone VARCHAR(50),
+    daily_earning DECIMAL(10, 2),
+    phone_number VARCHAR(15)
+);
+
+-- 4. Insert 15 realistic sample rows (including NULL phone numbers & varied zones)
+INSERT INTO riders (rider_id, rider_name, zone, daily_earning, phone_number) VALUES
+(101, 'Amit Sharma',     'Wakad',        950.00,  '9876543210'),
+(102, 'Rahul Patil',     'Hinjewadi',    1150.00, '9823456781'),
+(103, 'Suresh Deshmukh', 'Pimple Gurav', 820.00,  NULL),
+(104, 'Rohan Kulkarni',  'Baner',        1050.00, '9765432109'),
+(105, 'Vikas Jadhav',    'Hinjewadi',    1250.00, '9890123456'),
+(106, 'Sneha Joshi',     'Aundh',        780.00,  NULL),
+(107, 'Mahesh Shinde',   'Kharadi',      920.00,  '9922334455'),
+(108, 'Ramesh Pawar',    'Wakad',        650.00,  '9850112233'),
+(109, 'Priya Nair',      'Viman Nagar',  890.00,  '9766554433'),
+(110, 'Akash Chavan',    'Hinjewadi',    1000.00, NULL),
+(111, 'Nilesh More',     'Pimple Gurav', 740.00,  '9822001122'),
+(112, 'Ganesh Kale',     'Wakad',        1100.00, '9881122334'),
+(113, 'Pooja Verma',     'Baner',        860.00,  '9764112233'),
+(114, 'Rajesh Gaikwad',  'Kharadi',      580.00,  NULL),
+(115, 'Kiran Bhosale',   'Wakad',        910.00,  '9850998877');
+
+-- Verify your table loaded properly
+SELECT rider_name,rider_id,daily_earning
+FROM riders
+WHERE daily_earning > 750;
+
+select rider_name,rider_id,zone,daily_earning
+from riders 
+where zone = 'Pimple Gurav';
+
+select rider_id,rider_name
+from riders
+where zone = 'Hinjewadi' AND daily_earning >= 1000;
+
+select *
+from riders
+where zone = 'Baner';
+
+select rider_name,zone
+from riders
+where zone IN( 'Hinjewadi','Wakad','Pimple Gurav');
+
+select rider_name,zone
+from riders
+where zone IN('baner','kharadi','viman nagar');
+
+select *
+from riders
+where daily_earning between 600 and 950 ;
+
+select rider_name, rider_id
+from riders 
+where phone_number IS NOT NULL ;
+
+select rider_name , rider_id 
+from riders 
+where phone_number IS NULL ;
+
+select *
+from riders
+where rider_name LIKE '';
+
+select distinct  zone 
+from riders ;
+
+select  rider_name , daily_earning
+from riders 
+order by daily_earning desc ;
+
+select rider_name, rider_id,zone
+from riders 
+order by  daily_earning Desc 
+limit 5;
+
+select rider_name , rider_id , daily_earning ,zone
+from riders 
+where zone ='Hinjewadi'
+order by daily_earning Desc ;
+
+select rider_name as Rider , daily_earning As Salary
+from riders 
+order by rider_name asc;
+
+select count(*) as total_riders
+from riders ;
+
+select count(distinct zone) as total_zone
+from riders;
+
+select sum(daily_earning) as total_sum
+from riders;
+
+
+select sum(daily_earning) as total_sum,
+avg(daily_earning) as total_avg,
+min(daily_earning) as total_min,
+max(daily_earning) as total_max
+from riders ;
+
+select sum(daily_earning) as new_totals,
+avg(daily_earning) as new_avg,
+min(daily_earning) as new_mim,
+max(daily_earning) as new_max
+from riders ;
+
+select count(*) as hinjewadi_rwo,
+       avg(daily_earning) as new_earning 
+       from riders 
+       where zone = 'Hinjewadi' ;
+      
+ select zone,daily_earning, count(*) as New_ALlriders 
+ from riders 
+ where zone ='Hinjewadi' and daily_earning > 900
+ group by zone , daily_earning ;
+ 
+ select zone,
+ sum(daily_earning) as total_sum,
+ avg(daily_earning) as total_avg
+ from riders 
+ group by zone 
+ order by total_sum desc;
+ 
+ select zone ,count(*) as NEw_zone
+ from riders 
+ group by zone
+ having count(*) >2;
+ 
+ select rider_name,zone, avg(daily_earning) as New_earning ,sum(daily_earning) as new_earning
+ from riders 
+ where daily_earning >600 
+ group by rider_name,zone
+ having sum(daily_earning) >=900 and avg(daily_earning);
+ 
+ select zone , avg(daily_earning)as new_earning
+ from riders 
+ where phone_number IS NOT NULL 
+ group by zone;
+ 
+select zone , count(*)
+from riders 
+group by zone 
+having count(*) >2;
+
+select zone, avg(daily_earning) as new_earning
+from riders 
+group by zone
+having avg(daily_earning) between 1100 and 1200;
+
+select rider_name , zone , daily_earning
+from riders 
+where zone IN('baner','kharadi')
+order by daily_earning DESC ;
+
+select rider_name, phone_number
+from riders 
+where phone_number IS NULL OR rider_name LIKE 'S%';
+
+select rider_name, daily_earning
+from riders 
+where daily_earning BETWEEN 800 and 1100
+order By daily_earning DESC
+limit 3;
+
+select count(*) as totaL_riders ,
+avg(daily_earning) as NEw_eraning ,
+min(daily_earning) as NEw_min
+from riders;
+
+select zone,
+count(*) as Total_riders,
+sum(daily_earning) as NEw_earning
+from riders
+where phone_number IS NOT NULL 
+group by zone; 
+
+select zone ,
+      avg(daily_earning) as Total_NEW
+      from riders
+group by zone 
+having avg(daily_earning) >= 900
+order by Total_NEW  desc;
