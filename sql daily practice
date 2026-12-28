@@ -1,0 +1,38 @@
+select delivery_id,customer_area,order_amount,
+       case
+       when order_amount >= 700 then 'Large'
+       when order_amount >= 350 then 'Medium'
+       else 'Small'
+       end as value_label
+       from deliveries 
+       where trim(delivery_status)='Delivered';
+      
+ select delivery_id, customera_area,
+        order_amount
+        from deliveries
+	where order_amount > (select avg(order_amount) as new_amount
+                           from deliveries );
+      
+      
+  select d.delivery_id,
+		trim(d.customer_area) as clean_area,
+        coalesce(r.rider_name,'No rider') as Rider_name
+       from deliveries d
+	  left join riders r
+      on r.rider_id=d.rider_id;
+      
+      
+ select trim(customer_area) as clean_area,
+        sum(coalesce(order_amount,0)) as total_Sum
+	from deliveries 
+   group by clean_area 
+   having sum(coalesce(order_amount,0)) >= 1000
+    order by total_sum desc;
+    
+  select delivery_id,order_date,
+		coalesce(order_amount,0) as clean_amount,
+      lag(coalesce(order_amount,0),1,0) over(
+        order by delivery_id,order_date ) as pre_order
+	from deliveries;
+    
+        
