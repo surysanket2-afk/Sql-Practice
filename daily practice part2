@@ -1,0 +1,40 @@
+select delivery_id,customer_area,order_amount
+	from deliveries 
+where order_amount between 400 and 900
+and trim(delivery_status) != 'Cancelled'
+order by order_amount desc;
+
+select trim(customer_area) as new_area,
+      count(*) as total_count,
+      avg(order_amount) as avg_amount
+      from deliveries
+      group by new_area
+      having count(*) >= 2;
+      
+select d.delivery_id, d.order_amount,d.customer_area
+  from deliveries d 
+  left join riders r
+  on r.rider_id=d.rider_id
+  where r.rider_id is null;
+  
+ with valid_order as (
+        select delivery_id,
+        trim(customer_area) as clean_area,
+		coalesce(order_amount,0) as clean_amount
+        from deliveries
+      where trim(delivery_status)='Delivered'
+     )
+    select clean_area
+       , sum(clean_amount) as SUM_order
+       from valid_order
+      group by clean_area;
+      
+ select rider_id,
+       sum(coalesce(order_amount,0)) as total_order,
+       dense_rank() over (
+        order by sum(coalesce(order_amount,0))desc) as SUM_ORder
+        from deliveries
+        group by rider_id;
+     
+     
+      
