@@ -1,0 +1,48 @@
+select delivery_id ,
+       trim(customer_area) as clean_area,
+       coalesce(order_amount,0) as clean_amount
+       from deliveries
+      where delivery_status != 'Cancelled' 
+      and order_amount between 300 and 600
+      order by clean_amount desc;
+      
+ select rider_id ,
+        count(*) as total_count
+	from deliveries 
+    where rider_id Is not null 
+    group by rider_id
+    having count(*) >= 2
+    order by total_count desc;
+    
+select r.rider_id,r.rider_name,r.zone
+      from riders r
+      left join deliveries d
+      on r.rider_id=d.rider_id
+	where delivery_id Is null ;
+    
+with order_amount as (
+                  select 
+                  sum(coalesce(order_amount,0)) as Total_Revenue,
+                  trim(customer_area) as Clean_Area
+                  from deliveries
+                  group by Clean_Area
+                 )
+            select Clean_Area,Total_Revenue
+              ,dense_rank() over(
+                order by Total_Revenue desc ) as Rank_Order
+                from order_amount;
+            
+ with ordered_deliveries as (select delivery_id, order_date,
+        coalesce(order_amount,0) as clean_amount,
+        lag(coalesce(order_amount,0),1,0) over(
+          order by order_date,delivery_id) as pre_order
+          from deliveries)
+          select delivery_id, order_date,clean_order,
+		case 
+        when order_amount > pre_order then 'High'
+        when order_amount < pre_order then 'Lower'
+        else 'Same'
+        end as trends
+        from ordered_deliveries;
+        
+                  
